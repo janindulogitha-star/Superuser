@@ -1,5 +1,6 @@
 package com.noshufou.android.su.service;
 
+import java.io.ByteArrayOutputStream;
 import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -15,7 +16,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 
-import org.apache.http.util.ByteArrayBuffer;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -453,10 +453,10 @@ public class UpdaterService extends Service {
             MessageDigest md = MessageDigest.getInstance("MD5");
             bis = new DigestInputStream(urlCon.getInputStream(), md);
 
-            ByteArrayBuffer baf = new ByteArrayBuffer(50);
+            ByteArrayOutputStream baf = new ByteArrayOutputStream(50);
             int current = 0;
             while (((current = bis.read()) != -1)) {
-                baf.append((byte) current);
+                baf.write(current);
                 if (mCancelled) {
                     return false;
                 }
